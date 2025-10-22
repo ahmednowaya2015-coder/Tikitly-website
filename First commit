@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tikitly | حجز الطيران والفنادق وسهل</title>
+    <meta name="description" content="تيكيتلي - شريكك الموثوق لحجز الطيران، الفنادق، والخدمات السياحية حول العالم">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #1eb857;
+            --dark: #000;
+            --dark-light: #111;
+            --text: #fff;
+            --text-light: #ccc;
+            --card-bg: rgba(30, 30, 30, 0.7);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Tajawal", sans-serif;
+            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-light) 100%);
+            color: var(--text);
+            text-align: center;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 5%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switcher {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-switcher:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+            padding: 180px 20px 100px;
+            color: var(--text);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .booking-widget {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .booking-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .booking-tab {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            font-family: "Tajawal", sans-serif;
+            font-size: 1rem;
+        }
+        
+        .booking-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .form-group {
+            text-align: right;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            font-family: "Tajawal", sans-serif;
+        }
+        
+        .search-btn {
+            grid-column: 1 / -1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: "Tajawal", sans-serif;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .booking-form {
+            display: none;
+        }
+        
+        .booking-form.active {
+            display: grid;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        section {
+            padding: 100px 20px;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .destination-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            color: white;
+            text-align: right;
+        }
+        
+        .destination-overlay h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .destination-overlay p {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .offers-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 25px;
+            padding: 20px 10px;
+            scrollbar-width: thin;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .offer-card {
+            min-width: 300px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .offer-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ff4757;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            background-color: var(--primary);
+            color: var(--text);
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .whatsapp-btn:hover::before {
+            right: 100%;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        footer {
+            background: var(--dark-light);
+            padding: 50px 20px 30px;
+            color: var(--text-light);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            text-align: right;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 150px 20px 80px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 70px 20px;
+            }
+            
+            .booking-widget {
+                padding: 20px;
+            }
+            
+            .booking-tabs {
+                flex-direction: column;
+            }
+            
+            .booking-tab {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>✈️</span> تيكيتلي
+        </div>
+        <div class="nav-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#destinations">الوجهات</a>
+            <a href="#offers">العروض</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#packages">الباقات</a>
+            <a href="#contact">اتصل بنا</a>
+        </div>
+        <button class="lang-switcher">EN</button>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <header id="home">
+        <div class="header-content">
+            <h1>تيكيتلي ✈️</h1>
+            <p>شريكك الموثوق لحجز الطيران، الفنادق، والخدمات السياحية حول العالم</p>
+            
+            <div class="booking-widget">
+                <div class="booking-tabs">
+                    <button class="booking-tab active" data-form="flight-form">طيران</button>
+                    <button class="booking-tab" data-form="hotel-form">فنادق</button>
+                    <button class="booking-tab" data-form="package-form">باقات</button>
+                </div>
+                
+                <form class="booking-form active" id="flight-form">
+                    <div class="form-group">
+                        <label>من</label>
+                        <input type="text" class="form-control" placeholder="مدينة المغادرة" id="flight-from">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>إلى</label>
+                        <input type="text" class="form-control" placeholder="مدينة الوصول" id="flight-to">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تاريخ الذهاب</label>
+                        <input type="date" class="form-control" id="flight-departure">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تاريخ العودة</label>
+                        <input type="date" class="form-control" id="flight-return">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الركاب</label>
+                        <select class="form-control" id="flight-passengers">
+                            <option>1 راكب</option>
+                            <option>2 راكب</option>
+                            <option>3 ركاب</option>
+                            <option>4 ركاب</option>
+                            <option>5+ ركاب</option>
+                        </select>
+                    </div>
+                    
+                    <button type="button" class="search-btn" id="flight-search">
+                        ابحث عن الرحلات
+                    </button>
+                </form>
+                
+                <form class="booking-form" id="hotel-form">
+                    <div class="form-group">
+                        <label>المدينة</label>
+                        <input type="text" class="form-control" placeholder="اسم المدينة" id="hotel-city">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تاريخ الوصول</label>
+                        <input type="date" class="form-control" id="hotel-checkin">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تاريخ المغادرة</label>
+                        <input type="date" class="form-control" id="hotel-checkout">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الغرف</label>
+                        <select class="form-control" id="hotel-rooms">
+                            <option>1 غرفة</option>
+                            <option>2 غرفة</option>
+                            <option>3 غرفة</option>
+                            <option>4+ غرفة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الضيوف</label>
+                        <select class="form-control" id="hotel-guests">
+                            <option>1 ضيف</option>
+                            <option>2 ضيف</option>
+                            <option>3 ضيف</option>
+                            <option>4 ضيف</option>
+                            <option>5+ ضيف</option>
+                        </select>
+                    </div>
+                    
+                    <button type="button" class="search-btn" id="hotel-search">
+                        ابحث عن الفنادق
+                    </button>
+                </form>
+                
+                <form class="booking-form" id="package-form">
+                    <div class="form-group">
+                        <label>الوجهة</label>
+                        <select class="form-control" id="package-destination">
+                            <option>دبي</option>
+                            <option>إسطنبول</option>
+                            <option>ماليزيا</option>
+                            <option>مصر</option>
+                            <option>تركيا</option>
+                            <option>تايلاند</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>مدة الرحلة</label>
+                        <select class="form-control" id="package-duration">
+                            <option>3 ليالي</option>
+                            <option>5 ليالي</option>
+                            <option>7 ليالي</option>
+                            <option>10 ليالي</option>
+                            <option>14 ليلة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>عدد الأشخاص</label>
+                        <select class="form-control" id="package-people">
+                            <option>1 شخص</option>
+                            <option>2 شخص</option>
+                            <option>3 أشخاص</option>
+                            <option>4 أشخاص</option>
+                            <option>5+ أشخاص</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>نوع الباقة</label>
+                        <select class="form-control" id="package-type">
+                            <option>اقتصادية</option>
+                            <option>مميزة</option>
+                            <option>ذهبية</option>
+                            <option>عائلية</option>
+                        </select>
+                    </div>
+                    
+                    <button type="button" class="search-btn" id="package-search">
+                        ابحث عن الباقات
+                    </button>
+                </form>
+            </div>
+            
+            <a class="whatsapp-btn" href="https://wa.me/201096500525?text=مرحبا%20أريد%20الاستفسار%20عن%20خدمات%20تيكيتلي%20السياحية" target="_blank">
+                تواصل معنا على واتساب 💬
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <section id="destinations">
+        <h2>الوجهات الشعبية</h2>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=500&q=80" alt="دبي">
+                <div class="destination-overlay">
+                    <h3>دبي</h3>
+                    <p>ابتداءً من 1,200 ريال</p>
+                </div>
+            </div>
+            
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=500&q=80" alt="إسطنبول">
+                <div class="destination-overlay">
+                    <h3>إسطنبول</h3>
+                    <p>ابتداءً من 900 ريال</p>
+                </div>
+            </div>
+            
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=500&q=80" alt="ماليزيا">
+                <div class="destination-overlay">
+                    <h3>ماليزيا</h3>
+                    <p>ابتداءً من 1,500 ريال</p>
+                </div>
+            </div>
+            
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=500&q=80" alt="مصر">
+                <div class="destination-overlay">
+                    <h3>مصر</h3>
+                    <p>ابتداءً من 800 ريال</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers">
+        <h2>عروض خاصة</h2>
+        <div class="offers-slider">
+            <div class="offer-card">
+                <div style="position: relative;">
+                    <span class="offer-badge">خصم 20%</span>
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=400&q=80" alt="شرم الشيخ" style="width: 100%; height: 180px; object-fit: cover;">
+                </div>
+                <div style="padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">عرض الصيف إلى شرم الشيخ</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">5 ليالي في فندق 5 نجوم مع الإفطار</p>
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                        <span style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">1,800 ريال</span>
+                        <span style="text-decoration: line-through; color: var(--text-light);">2,250 ريال</span>
+                    </div>
+                    <button class="search-btn whatsapp-offer" style="margin-top: 15px; padding: 10px; font-size: 1rem;" data-offer="عرض الصيف إلى شرم الشيخ - 5 ليالي في فندق 5 نجوم مع الإفطار - السعر: 1,800 ريال">
+                        احجز الآن
+                    </button>
+                </div>
+            </div>
+            
+            <div class="offer-card">
+                <div style="position: relative;">
+                    <span class="offer-badge">عرض محدود</span>
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=400&q=80" alt="بانكوك" style="width: 100%; height: 180px; object-fit: cover;">
+                </div>
+                <div style="padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">رحلة إلى بانكوك</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">7 ليالي في فندق 4 نجوم مع جولات سياحية</p>
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                        <span style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">2,400 ريال</span>
+                        <span style="text-decoration: line-through; color: var(--text-light);">3,000 ريال</span>
+                    </div>
+                    <button class="search-btn whatsapp-offer" style="margin-top: 15px; padding: 10px; font-size: 1rem;" data-offer="رحلة إلى بانكوك - 7 ليالي في فندق 4 نجوم مع جولات سياحية - السعر: 2,400 ريال">
+                        احجز الآن
+                    </button>
+                </div>
+            </div>
+            
+            <div class="offer-card">
+                <div style="position: relative;">
+                    <span class="offer-badge">عرض العائلة</span>
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80" alt="أنطاليا" style="width: 100%; height: 180px; object-fit: cover;">
+                </div>
+                <div style="padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">عطلة عائلية في أنطاليا</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">فندق 5 نجوم مع أنشطة للأطفال</p>
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                        <span style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">3,500 ريال</span>
+                        <span style="text-decoration: line-through; color: var(--text-light);">4,200 ريال</span>
+                    </div>
+                    <button class="search-btn whatsapp-offer" style="margin-top: 15px; padding: 10px; font-size: 1rem;" data-offer="عطلة عائلية في أنطاليا - فندق 5 نجوم مع أنشطة للأطفال - السعر: 3,500 ريال">
+                        احجز الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>تيكيتلي</h3>
+                <p>شريكك الموثوق لجميع خدمات السفر والسياحة حول العالم</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <p><a href="#home" style="color: var(--text-light); text-decoration: none;">الرئيسية</a></p>
+                <p><a href="#destinations" style="color: var(--text-light); text-decoration: none;">الوجهات</a></p>
+                <p><a href="#offers" style="color: var(--text-light); text-decoration: none;">العروض</a></p>
+                <p><a href="#contact" style="color: var(--text-light); text-decoration: none;">اتصل بنا</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <p><i class="fas fa-phone"></i> +201096500525</p>
+                <p><i class="fas fa-envelope"></i> info@tikitly.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> مصر، القاهرة</p>
+            </div>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            © 2024 جميع الحقوق محفوظة - تيكيتلي للسفر والسياحة
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('.navbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            const bookingTabs = document.querySelectorAll('.booking-tab');
+            const bookingForms = document.querySelectorAll('.booking-form');
+            
+            bookingTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    bookingTabs.forEach(t => t.classList.remove('active'));
+                    bookingForms.forEach(f => f.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    const formId = this.getAttribute('data-form');
+                    document.getElementById(formId).classList.add('active');
+                });
+            });
+            
+            document.querySelector('#flight-search').addEventListener('click', function() {
+                const fromCity = document.querySelector('#flight-from').value || 'غير محدد';
+                const toCity = document.querySelector('#flight-to').value || 'غير محدد';
+                const departureDate = document.querySelector('#flight-departure').value || 'غير محدد';
+                const returnDate = document.querySelector('#flight-return').value || 'غير محدد';
+                const passengers = document.querySelector('#flight-passengers').value || 'غير محدد';
+                
+                const message = `مرحبا، أريد حجز رحلة طيران مع تيكيتلي:
+- من: ${fromCity}
+- إلى: ${toCity}
+- تاريخ الذهاب: ${departureDate}
+- تاريخ العودة: ${returnDate}
+- عدد الركاب: ${passengers}
+أرجو التواصل معي للتفاصيل والأسعار.`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/201096500525?text=${encodedMessage}`, '_blank');
+            });
+
+            document.querySelector('#hotel-search').addEventListener('click', function() {
+                const city = document.querySelector('#hotel-city').value || 'غير محدد';
+                const checkin = document.querySelector('#hotel-checkin').value || 'غير محدد';
+                const checkout = document.querySelector('#hotel-checkout').value || 'غير محدد';
+                const rooms = document.querySelector('#hotel-rooms').value || 'غير محدد';
+                const guests = document.querySelector('#hotel-guests').value || 'غير محدد';
+                
+                const message = `مرحبا، أريد حجز فندق مع تيكيتلي:
+- المدينة: ${city}
+- تاريخ الوصول: ${checkin}
+- تاريخ المغادرة: ${checkout}
+- عدد الغرف: ${rooms}
+- عدد الضيوف: ${guests}
+أرجو التواصل معي للتفاصيل والأسعار.`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/201096500525?text=${encodedMessage}`, '_blank');
+            });
+
+            document.querySelector('#package-search').addEventListener('click', function() {
+                const destination = document.querySelector('#package-destination').value || 'غير محدد';
+                const duration = document.querySelector('#package-duration').value || 'غير محدد';
+                const people = document.querySelector('#package-people').value || 'غير محدد';
+                const type = document.querySelector('#package-type').value || 'غير محدد';
+                
+                const message = `مرحبا، أريد حجز باقة سياحية مع تيكيتلي:
+- الوجهة: ${destination}
+- المدة: ${duration}
+- عدد الأشخاص: ${people}
+- نوع الباقة: ${type}
+أرجو التواصل معي للتفاصيل والأسعار.`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/201096500525?text=${encodedMessage}`, '_blank');
+            });
+
+            document.querySelectorAll('.whatsapp-offer').forEach(button => {
+                button.addEventListener('click', function() {
+                    const offer = this.getAttribute('data-offer');
+                    const message = `مرحبا، أريد حجز ${offer} من تيكيتلي. أرجو التواصل معي للتفاصيل.`;
+                    const encodedMessage = encodeURIComponent(message);
+                    window.open(`https://wa.me/201096500525?text=${encodedMessage}`, '_blank');
+                });
+            });
+
+            const langSwitcher = document.querySelector('.lang-switcher');
+            let isEnglish = false;
+            
+            langSwitcher.addEventListener('click', function() {
+                isEnglish = !isEnglish;
+                
+                if (isEnglish) {
+                    document.querySelector('html').setAttribute('lang', 'en');
+                    document.querySelector('html').setAttribute('dir', 'ltr');
+                    document.querySelector('title').textContent = 'Tikitly | Flight & Hotel Booking Made Easy';
+                    langSwitcher.textContent = 'AR';
+                    
+                    document.querySelector('header h1').innerHTML = 'Tikitly ✈️';
+                    document.querySelector('header p').textContent = 'Your trusted partner for flights, hotels, and travel services worldwide';
+                    document.querySelector('.whatsapp-btn').innerHTML = 'Chat with us on WhatsApp 💬';
+                    
+                    const navLinksTexts = ['Home', 'Destinations', 'Offers', 'Services', 'Packages', 'Contact'];
+                    document.querySelectorAll('.nav-links a').forEach((link, index) => {
+                        link.textContent = navLinksTexts[index];
+                    });
+                    
+                    document.querySelector('#destinations h2').textContent = 'Popular Destinations';
+                    document.querySelector('#offers h2').textContent = 'Special Offers';
+                    
+                    document.querySelectorAll('.booking-tab').forEach((tab, index) => {
+                        const texts = ['Flights', 'Hotels', 'Packages'];
+                        tab.textContent = texts[index];
+                    });
+                    
+                    document.querySelector('#flight-form .form-group:nth-child(1) label').textContent = 'From';
+                    document.querySelector('#flight-form .form-group:nth-child(1) input').placeholder = 'Departure city';
+                    
+                    document.querySelector('#flight-form .form-group:nth-child(2) label').textContent = 'To';
+                    document.querySelector('#flight-form .form-group:nth-child(2) input').placeholder = 'Arrival city';
+                    
+                    document.querySelector('#flight-form .form-group:nth-child(3) label').textContent = 'Departure Date';
+                    document.querySelector('#flight-form .form-group:nth-child(4) label').textContent = 'Return Date';
+                    
+                    document.querySelector('#flight-form .form-group:nth-child(5) label').textContent = 'Passengers';
+                    document.querySelector('#flight-search').textContent = 'Search Flights';
+                    
+                    document.querySelector('#hotel-form .form-group:nth-child(1) label').textContent = 'City';
+                    document.querySelector('#hotel-form .form-group:nth-child(1) input').placeholder = 'City name';
+                    
+                    document.querySelector('#hotel-form .form-group:nth-child(2) label').textContent = 'Check-in Date';
+                    document.querySelector('#hotel-form .form-group:nth-child(3) label').textContent = 'Check-out Date';
+                    
+                    document.querySelector('#hotel-form .form-group:nth-child(4) label').textContent = 'Rooms';
+                    document.querySelector('#hotel-form .form-group:nth-child(5) label').textContent = 'Guests';
+                    document.querySelector('#hotel-search').textContent = 'Search Hotels';
+                    
+                    document.querySelector('#package-form .form-group:nth-child(1) label').textContent = 'Destination';
+                    document.querySelector('#package-form .form-group:nth-child(2) label').textContent = 'Trip Duration';
+                    document.querySelector('#package-form .form-group:nth-child(3) label').textContent = 'Number of People';
+                    document.querySelector('#package-form .form-group:nth-child(4) label').textContent = 'Package Type';
+                    document.querySelector('#package-search').textContent = 'Search Packages';
+                    
+                } else {
+                    location.reload();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
